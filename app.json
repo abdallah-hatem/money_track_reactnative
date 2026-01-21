@@ -13,18 +13,58 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.moneytrack.mobile",
+      "infoPlist": {
+        "CFBundleURLTypes": [
+          {
+            "CFBundleURLSchemes": [
+              "moneytrack"
+            ]
+          }
+        ],
+        "NSPhotoLibraryUsageDescription": "Allow MoneyTrack to access your photos to extract transaction details from screenshots.",
+        "NSCameraUsageDescription": "Allow MoneyTrack to take photos of receipts and transaction notifications."
+      }
     },
     "android": {
+      "package": "com.moneytrack.mobile",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "CAMERA"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "moneytrack"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow MoneyTrack to access your photos to extract transaction details from screenshots.",
+          "cameraPermission": "Allow MoneyTrack to take photos of receipts and transaction notifications."
+        }
+      ]
+    ]
   }
 }

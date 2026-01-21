@@ -9,6 +9,8 @@ import {
   TextInput,
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import {
   getBalance,
@@ -64,7 +66,7 @@ export default function Dashboard() {
     setIsSaving(true);
     try {
       // Use the actual userId from balance or a fallback if it's the first time
-      const userId = balance?.userId || "123dbd35-be1f-43ce-acee-e01024070416";
+      const userId = balance?.userId || "e57f4b32-a1f8-43dc-ad0a-01930a10b558";
       await apiSetBalance(userId, parseFloat(newBalance));
       await fetchData();
       setIsEditModalVisible(false);
@@ -178,7 +180,15 @@ export default function Dashboard() {
         animationType="slide"
         onRequestClose={() => setIsEditModalVisible(false)}
       >
-        <View className="flex-1 justify-end bg-black/50">
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          className="flex-1 justify-end bg-black/50"
+        >
+          <TouchableOpacity
+            activeOpacity={1}
+            onPress={() => setIsEditModalVisible(false)}
+            className="flex-1"
+          />
           <View className="bg-white p-6 rounded-t-[40px] shadow-2xl">
             <Text className="text-2xl font-bold text-gray-900 mb-6">
               Update Balance
@@ -218,7 +228,7 @@ export default function Dashboard() {
               </TouchableOpacity>
             </View>
           </View>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </ScrollView>
   );
