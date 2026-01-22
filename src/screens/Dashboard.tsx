@@ -66,7 +66,7 @@ export default function Dashboard() {
     setIsSaving(true);
     try {
       // Use the actual userId from balance or a fallback if it's the first time
-      const userId = balance?.userId || "e57f4b32-a1f8-43dc-ad0a-01930a10b558";
+      const userId = balance?.userId || "5373f272-8054-4272-ada0-ae1da2333e69";
       await apiSetBalance(userId, parseFloat(newBalance));
       await fetchData();
       setIsEditModalVisible(false);
@@ -144,7 +144,7 @@ export default function Dashboard() {
               key={t.id}
               className="bg-white p-4 rounded-3xl mb-3 flex-row justify-between items-center shadow-sm"
             >
-              <View className="flex-row items-center">
+              <View className="flex-row items-center flex-1">
                 <View
                   className={`w-10 h-10 rounded-2xl items-center justify-center ${t.type === "income" ? "bg-green-50" : "bg-red-50"}`}
                 >
@@ -156,8 +156,8 @@ export default function Dashboard() {
                         : "📦"}
                   </Text>
                 </View>
-                <View className="ml-4">
-                  <Text className="text-gray-900 font-bold">
+                <View className="ml-4 flex-1">
+                  <Text className="text-gray-900 font-bold" numberOfLines={1} ellipsizeMode="tail">
                     {t.description}
                   </Text>
                   <Text className="text-gray-500 text-xs">{t.category}</Text>

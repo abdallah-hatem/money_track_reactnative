@@ -11,7 +11,7 @@ export const getBalance = async (email: string): Promise<Balance> => {
   // but we use email for everything else. I'll use the demo user for now.
   // In a real app, this would be the logged in user's ID.
   const response = await apiClient.get(
-    `/balance?userId=e57f4b32-a1f8-43dc-ad0a-01930a10b558`,
+    `/balance?userId=5373f272-8054-4272-ada0-ae1da2333e69`,
   );
   return response.data;
 };

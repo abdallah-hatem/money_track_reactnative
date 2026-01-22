@@ -117,12 +117,41 @@ export default function AddTransaction({
     if (!text.trim()) return;
     setLoading(true);
     try {
-      await parseTransaction({ text, email: DEMO_EMAIL });
+      // Split by newlines to handle multiple transactions
+      const lines = text.split('\n').filter(line => line.trim());
+
+      if (lines.length === 0) {
+        Alert.alert("Error", "No transactions found");
+        return;
+      }
+
+      // Process each line as a separate transaction
+      let successCount = 0;
+      let failCount = 0;
+
+      for (const line of lines) {
+        try {
+          await parseTransaction({ text: line.trim(), email: DEMO_EMAIL });
+          successCount++;
+        } catch (error) {
+          console.error(`Failed to parse line: ${line}`, error);
+          failCount++;
+        }
+      }
+
       setText("");
       clearClipboard();
       setShowClipboardHint(false);
-      Alert.alert("Success", "Transaction added!");
-      onComplete();
+
+      if (successCount > 0) {
+        const message = lines.length === 1
+          ? "Transaction added!"
+          : `${successCount} transaction${successCount > 1 ? 's' : ''} added!${failCount > 0 ? ` (${failCount} failed)` : ''}`;
+        Alert.alert("Success", message);
+        onComplete();
+      } else {
+        Alert.alert("Error", "Could not parse any transactions");
+      }
     } catch (error) {
       Alert.alert("Error", "Could not parse text");
     } finally {
